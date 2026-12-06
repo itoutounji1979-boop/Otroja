@@ -37,7 +37,7 @@ export class Stats extends DurableObject {
     if (Math.random() < 0.01) this.sql.exec("DELETE FROM seen WHERE d < ?", day(Date.now() - 3 * 864e5));
     return fresh;
   }
-  // ---- مركز أترجة للدراسات: تقييمات وملاحظات التقارير ----
+  // ---- مختبر أبحاث أترجّة: تقييمات وملاحظات التقارير ----
   rate(rid, v, stars) {
     this.sql.exec("INSERT INTO ratings(rid,v,s,at) VALUES(?,?,?,?) ON CONFLICT(rid,v) DO UPDATE SET s=excluded.s, at=excluded.at", rid, v, stars, Date.now());
     return this.summary(rid, v);
