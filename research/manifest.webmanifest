@@ -1,0 +1,19 @@
+{
+  "name": "مركز أترجة للدراسات والبحوث",
+  "short_name": "أبحاث أترجة",
+  "description": "تقارير بحثية موثّقة عن غزة: الصحة والبيئة والتعليم وإعادة البناء، من منصة أترجة",
+  "lang": "ar",
+  "dir": "rtl",
+  "id": "/research/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#142B3B",
+  "theme_color": "#142B3B",
+  "categories": ["education", "health", "news"],
+  "icons": [
+    { "src": "img/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

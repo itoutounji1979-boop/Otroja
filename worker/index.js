@@ -21,7 +21,9 @@ export class Stats extends DurableObject {
       CREATE TABLE IF NOT EXISTS views(k TEXT PRIMARY KEY, n INTEGER NOT NULL DEFAULT 0);
       CREATE TABLE IF NOT EXISTS seen(d TEXT, v TEXT, k TEXT, PRIMARY KEY(d,v,k));
       CREATE TABLE IF NOT EXISTS visitors(d TEXT, v TEXT, country TEXT, dev TEXT, ref TEXT, PRIMARY KEY(d,v));
-      CREATE TABLE IF NOT EXISTS daily(d TEXT, k TEXT, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(d,k));`);
+      CREATE TABLE IF NOT EXISTS daily(d TEXT, k TEXT, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(d,k));
+      CREATE TABLE IF NOT EXISTS ratings(rid TEXT, v TEXT, s INTEGER NOT NULL, at INTEGER NOT NULL, PRIMARY KEY(rid,v));
+      CREATE TABLE IF NOT EXISTS notes(id INTEGER PRIMARY KEY AUTOINCREMENT, rid TEXT, v TEXT, name TEXT, t TEXT, at INTEGER NOT NULL, hidden INTEGER NOT NULL DEFAULT 0);`);
   }
   hit(k, v, country, dev, ref) {
     const d = day();
@@ -34,6 +36,31 @@ export class Stats extends DurableObject {
     // keep the dedupe table small
     if (Math.random() < 0.01) this.sql.exec("DELETE FROM seen WHERE d < ?", day(Date.now() - 3 * 864e5));
     return fresh;
+  }
+  // ---- مركز أترجة للدراسات: تقييمات وملاحظات التقارير ----
+  rate(rid, v, stars) {
+    this.sql.exec("INSERT INTO ratings(rid,v,s,at) VALUES(?,?,?,?) ON CONFLICT(rid,v) DO UPDATE SET s=excluded.s, at=excluded.at", rid, v, stars, Date.now());
+    return this.summary(rid, v);
+  }
+  summary(rid, v = "") {
+    const r = this.sql.exec("SELECT COUNT(*) n, COALESCE(AVG(s),0) a FROM ratings WHERE rid=?", rid).toArray()[0];
+    const mine = v ? this.sql.exec("SELECT s FROM ratings WHERE rid=? AND v=?", rid, v).toArray()[0] : null;
+    return { n: r.n, avg: Math.round(r.a * 10) / 10, mine: mine ? mine.s : 0 };
+  }
+  addNote(rid, v, name, t) {
+    const since = Date.now() - 864e5;
+    const recent = this.sql.exec("SELECT COUNT(*) n FROM notes WHERE v=? AND at>?", v, since).toArray()[0].n;
+    if (recent >= 5) return { ok: false, error: "limit" };
+    this.sql.exec("INSERT INTO notes(rid,v,name,t,at) VALUES(?,?,?,?,?)", rid, v, name, t, Date.now());
+    return { ok: true };
+  }
+  notes(rid, admin = false) {
+    const rows = this.sql.exec(`SELECT id, name, t, at, hidden FROM notes WHERE rid=? ${admin ? "" : "AND hidden=0"} ORDER BY at DESC LIMIT 200`, rid).toArray();
+    return rows.map(r => ({ id: r.id, name: r.name, t: r.t, at: r.at, ...(admin ? { hidden: r.hidden } : {}) }));
+  }
+  hideNote(id, hidden) {
+    this.sql.exec("UPDATE notes SET hidden=? WHERE id=?", hidden ? 1 : 0, id);
+    return { ok: true };
   }
   views() {
     const o = {};
@@ -79,6 +106,40 @@ export default {
         const country = (req.cf && req.cf.country) || "؟";
         await stub.hit(k, v, country, dev, ref);
         return json({ ok: true });
+      }
+      if (url.pathname.startsWith("/api/r/")) {
+        const isAdmin = () => !!env.ADMIN_KEY && (req.headers.get("x-admin-key") || "") === env.ADMIN_KEY;
+        const visitor = async v0 => (v0 && v0.length <= 80) ? sha(v0 + (env.SALT || "otroja")) : "";
+        if (req.method === "GET") {
+          const rid = url.searchParams.get("rid") || "";
+          if (!KEY_RE.test(rid)) return json({ error: "bad report" }, 400);
+          if (url.pathname === "/api/r/summary") return json(await stub.summary(rid, await visitor(url.searchParams.get("v") || "")));
+          if (url.pathname === "/api/r/notes") return json(await stub.notes(rid, isAdmin()));
+          return json({ error: "not found" }, 404);
+        }
+        if (req.method !== "POST") return json({ error: "method" }, 405);
+        const b = await req.json().catch(() => ({}));
+        const ua = req.headers.get("user-agent") || "";
+        if (/bot|crawl|spider/i.test(ua)) return json({ ok: false }, 403);
+        if (url.pathname === "/api/r/hide") {
+          if (!isAdmin()) return json({ error: "مفتاح غير صحيح" }, 401);
+          return json(await stub.hideNote(+b.id || 0, !!b.hidden));
+        }
+        const rid = String(b.rid || ""), v = await visitor(String(b.v || ""));
+        if (!KEY_RE.test(rid) || !v) return json({ ok: false }, 400);
+        if (url.pathname === "/api/r/rate") {
+          const s = Math.round(+b.s);
+          if (!(s >= 1 && s <= 5)) return json({ ok: false }, 400);
+          return json(await stub.rate(rid, v, s));
+        }
+        if (url.pathname === "/api/r/note") {
+          const t = String(b.t || "").trim().slice(0, 1500);
+          const name = String(b.name || "").trim().slice(0, 40) || "قارئ";
+          if (t.length < 3) return json({ ok: false, error: "short" }, 400);
+          const r = await stub.addNote(rid, v, name, t);
+          return json(r, r.ok ? 200 : 429);
+        }
+        return json({ error: "not found" }, 404);
       }
       if (url.pathname === "/api/views") return json(await stub.views(), 200, { "cache-control": "public, max-age=60" });
       if (url.pathname === "/api/stats") {
