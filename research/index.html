@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مركز أترجة للدراسات والبحوث</title>
+<meta name="description" content="تقارير بحثية موثّقة عن غزة من مركز أترجة للدراسات والبحوث. الإصدار الأول GZA-01: الأمراض المعدية ومقاومة المضادات الحيوية.">
+<meta name="theme-color" content="#142B3B">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="أبحاث أترجة">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_LB">
+<meta property="og:title" content="غزة: الحرب الصامتة للميكروبات | مركز أترجة للدراسات والبحوث">
+<meta property="og:description" content="الأمراض المعدية ومقاومة المضادات الحيوية في قطاع غزة: الأسباب، والأدلة، وما الذي يمكن فعله.">
+<meta property="og:image" content="/research/img/olive.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@100;200;300;400;500;600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a calm think-tank; dignified, precise, humane.
+   IDEA: a publication shelf — each report behaves like a printed paper with a number, cover and version history.
+   PICTURE: a split hero — fixed title and live highlights on navy, beside a slow, ever-moving photo reel from the study.
+   COLOUR/TYPE: navy #142B3B dominant, sand #E7C98A accent, ivory #EAE7DF ground, sage #58766F support; IBM Plex Sans Arabic + Inter.
+   LAYOUT: hero 2 columns (stacks under 860px), figures band, shelf, method, report reader with rating and notes. */
+:root{color-scheme:light dark;--navy:#142B3B;--sand:#E7C98A;--ivory:#EAE7DF;--sage:#58766F;
+--bg:light-dark(#EAE7DF,#0d1b25);--ink:light-dark(#142B3B,#E9E5DC);--soft:light-dark(#4a5b66,#a9b6bd);--card:light-dark(#fff,#15283a);--line:light-dark(#d6d0c2,#24394b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16.5px/1.8 "IBM Plex Sans Arabic","Inter",sans-serif;overflow-x:clip}
+a{color:inherit}button{font:inherit;cursor:pointer}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.lat{font-family:"Inter",sans-serif;letter-spacing:.04em;direction:ltr;display:inline-block}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;border:1.5px solid var(--sand);background:var(--sand);color:var(--navy);font-weight:600;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--sand)}
+.btn:focus-visible,button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid var(--sand);outline-offset:3px}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--ivory);border-bottom:1px solid #d6d0c2;color:var(--navy)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:70px}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none}
+.brand img{height:40px;width:auto}
+.brand b{display:block;font-size:17px;line-height:1.3}
+.brand small{display:block;font:600 10px/1.2 "Inter";letter-spacing:.08em;color:var(--sage)}
+.nav{display:flex;gap:4px;flex-wrap:wrap}
+.nav a{padding:8px 14px;border-radius:999px;text-decoration:none;font-weight:500;font-size:15px}
+.nav a:hover{background:#ded8ca}
+.inst{border:0;background:var(--navy);color:var(--ivory);border-radius:999px;padding:8px 16px;font-weight:600;font-size:14px}
+.ios{position:fixed;inset:auto 12px 12px 12px;z-index:30;background:var(--navy);color:var(--ivory);border-radius:16px;padding:14px 16px;font-size:15px;box-shadow:0 12px 30px rgba(0,0,0,.35);display:flex;gap:12px;align-items:center}
+.ios button{margin-inline-start:auto;background:none;border:0;color:var(--sand);font-weight:600;min-height:40px}
+@media(max-width:640px){.top{position:static}.secs{top:0!important}.nav{flex-wrap:nowrap;overflow-x:auto;max-width:55vw}.nav a{flex:none}.brand small{display:none}.brand b{font-size:15px}.nav a{padding:6px 9px;font-size:14px}.brand img{height:32px}}
+</style>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#">
+    <img src="img/logo.png" alt="شعار أترجة">
+    <span><b>مركز أترجة للدراسات والبحوث</b><small>OTROJA CENTER FOR RESEARCH &amp; STUDIES</small></span>
+  </a>
+  <nav class="nav"><a href="#releases">الإصدارات</a><a href="#about">عن المركز</a><a href="#gza-01">GZA-01</a><a href="/">منصة أترجة</a><button class="inst" id="inst" type="button" hidden>ثبّت التطبيق</button></nav>
+</div></header>
+
+<main id="home">
+<style>
+.hero{background:var(--navy);color:var(--ivory);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);min-height:min(88vh,820px)}
+.hero .txt{padding:clamp(28px,5vw,72px) max(4vw,20px);display:flex;flex-direction:column;justify-content:center;gap:18px}
+.chip{align-self:flex-start;border:1px solid var(--sand);color:var(--sand);padding:4px 14px;font:600 13px "Inter";letter-spacing:.1em;direction:ltr}
+.series{color:#b9c6c3;font-size:15px;margin:0}
+.hero h1{font-size:clamp(34px,4.6vw,56px);line-height:1.12;margin:0;color:#fff;font-weight:700;text-wrap:balance}
+.hero .sub{font-weight:300;font-size:clamp(16px,1.6vw,19px);color:var(--sand);margin:0;max-width:34em}
+.date{font-size:14px;color:#c9d2d0;display:flex;gap:14px;flex-wrap:wrap}
+.date b{color:#fff;font-weight:500}
+.tick{border-top:1px solid rgba(231,201,138,.35);padding-top:16px;min-height:132px;position:relative}
+.tick .lbl{font-size:13px;color:var(--sand);font-weight:600}
+.slideT{position:absolute;inset:40px 0 auto 0;opacity:0;transform:translateY(10px);transition:opacity .7s,transform .7s}
+.slideT.on{opacity:1;transform:none}
+.slideT b{display:block;font-size:clamp(34px,4vw,48px);line-height:1.1;color:#fff;font-weight:700;unicode-bidi:plaintext;text-align:right}
+.slideT span{display:block;font-size:15px;color:#d5dcda;max-width:30em}
+.slideT i{font-style:normal;font-size:12px;color:#8fa6a1}
+.dots{display:flex;gap:6px;position:absolute;left:0;top:18px}
+.dots button{width:22px;height:22px;border:0;background:none;padding:0;display:grid;place-items:center}
+.dots button::after{content:"";width:8px;height:8px;border-radius:50%;background:rgba(234,231,223,.35)}
+.dots button.on::after{background:var(--sand);width:20px;border-radius:5px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.reel{position:relative;overflow:hidden;min-height:360px;background:#0b1822}
+.reel figure{position:absolute;inset:0;margin:0;opacity:0;transition:opacity 1.6s ease}
+.reel figure.on{opacity:1}
+.reel img{width:100%;height:100%;object-fit:cover;transform:scale(1.04);transform-origin:var(--o,50% 50%)}
+.reel figure.on img{animation:kb 9s linear forwards}
+@keyframes kb{from{transform:scale(1.04)}to{transform:scale(1.16)}}
+.reel::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,43,59,0) 60%,rgba(20,43,59,.85));pointer-events:none}
+.cap{position:absolute;right:20px;bottom:20px;z-index:2;background:rgba(20,43,59,.82);backdrop-filter:blur(6px);color:var(--ivory);padding:10px 16px;border-radius:12px;max-width:min(80%,360px);font-size:14px;line-height:1.55}
+.cap b{color:var(--sand);display:block;font-size:12px}
+.bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.12);z-index:2}
+.bar i{display:block;height:100%;width:0;background:var(--sand)}
+.bar i.run{animation:fill 6.5s linear forwards}
+@keyframes fill{to{width:100%}}
+@media(max-width:860px){.hero{grid-template-columns:1fr;min-height:0}.reel{order:-1;aspect-ratio:4/3;min-height:0}.reel::after{background:linear-gradient(180deg,rgba(20,43,59,0) 65%,rgba(20,43,59,.9))}}
+</style>
+<section class="hero" aria-label="الإصدار الأحدث">
+  <div class="txt">
+    <span class="chip">GZA-01 | 2026</span>
+    <p class="series">سلسلة: غزة — دراسات في الإنسان والحياة وإعادة البناء</p>
+    <h1>غزة: الحرب الصامتة للميكروبات</h1>
+    <p class="sub">الأمراض المعدية ومقاومة المضادات الحيوية في قطاع غزة: الأسباب، والأدلة، وما الذي يمكن فعله</p>
+    <div class="date"><span>صدر في <b>6 ديسمبر 2026</b></span><span>النسخة <b>1.0</b></span><span><b>23</b> مرجعاً</span></div>
+    <div class="tick" aria-live="polite">
+      <span class="lbl">أبرز ما في التقرير</span>
+      <div class="dots" id="tdots"></div>
+      <div id="tslides"></div>
+    </div>
+    <div class="acts"><a class="btn" href="#gza-01">اقرأ التقرير</a><a class="btn ghost" href="reports/gza-01.pdf" download="GZA-01 Otroja Gaza Microbes.pdf">تحميل PDF</a></div>
+  </div>
+  <div class="reel" id="reel"><div class="cap" id="cap"></div><div class="bar"><i id="barI"></i></div></div>
+</section>
+
+<style>
+.figs{position:relative;color:var(--ivory);background:#0e2130 url(img/micro.webp) center/cover no-repeat}
+.figs::before{content:"";position:absolute;inset:0;background:rgba(14,33,48,.72)}
+.figs .wrap{position:relative;padding-block:clamp(40px,6vw,80px)}
+.fhead{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:28px}
+.fhead p.l{margin:0}
+.drop{flex:none;width:clamp(150px,18vw,220px);aspect-ratio:439/389;border-radius:18px;overflow:hidden;border:1px solid rgba(231,201,138,.45);box-shadow:0 18px 40px rgba(0,0,0,.35);margin:0}
+.drop img{width:100%;height:100%;object-fit:cover;display:block}
+@media(max-width:520px){.fhead{flex-direction:column;align-items:flex-start}.drop{width:100%;max-width:300px}}
+.figs h2{font-size:clamp(26px,3vw,36px);margin:0 0 6px;line-height:1.25;color:#fff}
+.figs p.l{margin:0 0 28px;color:#c9d2d0;max-width:46em}
+.grid6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.f{background:rgba(234,231,223,.08);border:1px solid rgba(231,201,138,.25);border-radius:16px;padding:20px;opacity:0;transform:translateY(16px);transition:.7s}
+.f.in{opacity:1;transform:none}
+.f b{display:block;font-size:clamp(30px,3.4vw,42px);line-height:1.1;color:var(--sand);unicode-bidi:plaintext;text-align:right;font-weight:700}
+.f span{display:block;margin:8px 0 6px;font-size:15px;line-height:1.6}
+.f i{font-style:normal;font-size:12px;color:#9fb3ae}
+@media(max-width:860px){.grid6{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.grid6{grid-template-columns:1fr}}
+</style>
+<section class="figs" aria-labelledby="fh"><div class="wrap">
+  <div class="fhead">
+    <div><h2 id="fh">التقرير في دقيقة</h2>
+    <p class="l">ستة أرقام تختصر الأزمة، وكل رقم منسوب إلى مصدره الأصلي.</p></div>
+    <figure class="drop"><img src="img/drop.gif" alt="قطرة ماء تسقط من صنبور في مخيم عند الغروب" loading="lazy"></figure>
+  </div>
+  <div class="grid6" id="figGrid"></div>
+</div></section>
+
+<style>
+.shelf{padding-block:clamp(40px,6vw,80px)}
+.shelf h2,.about h2{font-size:clamp(26px,3vw,36px);margin:0 0 6px;line-height:1.25}
+.shelf p.l,.about p.l{margin:0 0 26px;color:var(--soft);max-width:46em}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none}
+.card .img{aspect-ratio:16/10;background:var(--navy) center/cover no-repeat}
+.card .bd{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card .c{font:600 12px "Inter";letter-spacing:.1em;color:var(--sage);direction:ltr;text-align:right}
+.card h3{margin:0;font-size:18px;line-height:1.4}
+.card p{margin:0;font-size:14px;color:var(--soft);line-height:1.6}
+.card .st{margin-top:auto;padding-top:8px;font-size:13px;font-weight:600}
+.card.pub .st{color:var(--sage)}
+.card.plan{border-style:dashed;background:transparent}
+.card.plan .img{aspect-ratio:16/5;display:grid;place-items:center;background:light-dark(#e0dbcf,#132433);color:var(--sage);font:600 26px "Inter";letter-spacing:.1em}
+.card.pub:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(20,43,59,.15);transition:.25s}
+</style>
+<section class="shelf wrap" id="releases" aria-labelledby="rh">
+  <h2 id="rh">إصدارات السلسلة</h2>
+  <p class="l">غزة أول ملف بحثي للمركز. يصدر كل تقرير برقم ونسخة، ويُحدَّث كلما ظهرت بيانات جديدة.</p>
+  <div class="cards" id="cards"></div>
+</section>
+
+<style>
+.about{background:var(--navy);color:var(--ivory)}
+.about .wrap{padding-block:clamp(40px,6vw,80px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.about p.l{color:#c9d2d0}
+.quote{font-size:clamp(20px,2.2vw,26px);line-height:1.6;color:var(--sand);font-weight:300;margin:0 0 20px;border-right:3px solid var(--sand);padding-right:18px}
+.ev{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ev li{display:grid;grid-template-columns:14px 1fr;gap:12px;align-items:start;background:rgba(234,231,223,.06);border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.6}
+.ev li::before{content:"";width:14px;height:14px;border-radius:50%;margin-top:6px;background:var(--c)}
+.ev b{color:#fff}
+.princ{margin:16px 0 0;padding-right:20px;color:#d5dcda;font-size:15px}
+@media(max-width:860px){.about .wrap{grid-template-columns:1fr}}
+</style>
+<section class="about" id="about"><div class="wrap">
+  <div>
+    <h2>عن المركز</h2>
+    <p class="l">وحدة بحثية مستقلة تابعة لمنصة أترجة، تصدر تقارير موثّقة لها منهجية ومراجع وملخص تنفيذي وتوصيات، وتسعى لإيصالها إلى من يستطيع استخدامها: المؤسسات الصحية والإغاثية، والجامعات، وصنّاع القرار.</p>
+    <p class="quote">لا نكتفي بوصف ما يحدث؛ نبحث في الأدلة، ونحلل الأسباب، ونحوّل المعرفة إلى فهم قابل للعمل.</p>
+    <ul class="princ"><li>توثيق كامل للمصادر وتاريخ الوصول إليها.</li><li>سياسة تصحيح علنية عند اكتشاف أي خطأ.</li><li>لا ننشر شهادات أو بيانات شخصية دون موافقة.</li></ul>
+  </div>
+  <div>
+    <h2>ميزان الأدلة</h2>
+    <p class="l">نصنّف كل معلومة في تقاريرنا بحسب قوة مصدرها:</p>
+    <ul class="ev">
+      <li style="--c:#7fb59a"><span><b>موثّقة:</b> من دراسات محكّمة أو مصادر مستقلة.</span></li>
+      <li style="--c:#E7C98A"><span><b>متقاطعة:</b> تؤكدها أكثر من جهة.</span></li>
+      <li style="--c:#9fb3ae"><span><b>منسوبة:</b> صادرة عن جهة محددة، ونذكرها باسمها.</span></li>
+      <li style="--c:#c98a7a"><span><b>غير قابلة للتحقق حالياً:</b> نشير إليها صراحة ولا نبني عليها.</span></li>
+    </ul>
+  </div>
+</div></section>
+</main>
+
+<style>
+.rep{display:none}
+body.reading #home{display:none}body.reading .rep{display:block}
+.rhead{background:var(--navy);color:var(--ivory)}
+.rhead .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(24px,4vw,56px);padding-block:clamp(32px,5vw,64px);align-items:center}
+.rhead h1{font-size:clamp(30px,4vw,48px);line-height:1.15;margin:12px 0 10px;color:#fff;text-wrap:balance}
+.rhead .sub{color:var(--sand);font-weight:300;font-size:18px;margin:0 0 18px}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px 18px;font-size:14px;color:#d5dcda;margin-bottom:20px}
+.meta b{display:block;color:var(--sand);font-size:12px;font-weight:600}
+.coverImg{aspect-ratio:1055/1491;border-radius:6px;background:url(img/cover.webp) center/cover;box-shadow:0 30px 60px rgba(0,0,0,.45),0 0 0 1px rgba(231,201,138,.3);position:relative;max-width:320px;justify-self:center;width:100%}
+.coverImg span{position:absolute;top:14px;right:14px;font:600 11px "Inter";letter-spacing:.1em;color:var(--sand);border:1px solid var(--sand);padding:2px 8px;background:rgba(20,43,59,.6)}
+.rate{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px}
+.stars{display:inline-flex}
+.stars button{background:none;border:0;padding:4px;width:40px;height:40px;color:#5d7380;font-size:26px;line-height:1}
+.stars button.on{color:var(--sand)}
+.stars button:disabled{cursor:default}
+.msg{font-size:13px;color:#9fb3ae;width:100%}
+@media(max-width:860px){.rhead .wrap{grid-template-columns:1fr}.coverImg{order:-1;max-width:220px}}
+.secs{display:flex;gap:6px;overflow-x:auto;padding:12px 0;border-bottom:1px solid var(--line);position:sticky;top:70px;background:var(--bg);z-index:5}
+.secs a{flex:none;padding:6px 14px;border-radius:999px;border:1px solid var(--line);text-decoration:none;font-size:14px}
+.blk{padding-block:clamp(28px,4vw,48px);border-bottom:1px solid var(--line)}
+.blk>h2{font-size:clamp(24px,2.6vw,32px);margin:0 0 16px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.box h3{margin:0 0 8px;font-size:18px;color:var(--sage)}
+.box ol{margin:0;padding-right:20px}.box li{margin-bottom:6px}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+.art{max-width:760px;margin:0 auto}
+.art h2{font-size:26px;line-height:1.35;margin:40px 0 12px;padding-bottom:8px;border-bottom:2px solid var(--sand)}
+.art h3{font-size:19px;color:var(--sage);margin:28px 0 8px}
+.art p{margin:0 0 14px}
+.art blockquote{margin:18px 0;padding:14px 18px;background:var(--card);border-right:4px solid var(--sand);border-radius:8px;font-size:15px}
+.art blockquote p{margin:0}
+.art table{width:100%;border-collapse:collapse;font-size:14px;margin:12px 0 20px;display:block;overflow-x:auto}
+.art th{background:var(--navy);color:var(--ivory);padding:10px;text-align:right;font-weight:600}
+.art td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+.art a{color:var(--sage);overflow-wrap:anywhere}
+.art ol li,.art ul li{margin-bottom:6px}
+.vers{list-style:none;padding:0;margin:0}
+.vers li{display:grid;grid-template-columns:90px 140px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.vers b{font-family:"Inter"}
+@media(max-width:560px){.vers li{grid-template-columns:70px 1fr}.vers li span:last-child{grid-column:1/-1}}
+.nf{display:grid;gap:10px;margin-bottom:22px}
+.nf textarea{width:100%;min-height:120px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:12px 14px;font:inherit;font-size:16px;resize:vertical}
+.nf .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--soft)}
+.nf .btn{background:var(--navy);border-color:var(--navy);color:var(--ivory)}
+.notes{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.notes li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.notes .who{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--soft);margin-bottom:4px}
+.notes .who b{color:var(--ink)}
+.notes p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.notes .del{background:none;border:0;color:#b5523f;font-size:13px;min-height:32px}
+.notes li.hid{opacity:.5;border-style:dashed}
+.empty{color:var(--soft);font-size:15px}
+</style>
+<article class="rep" id="rep">
+  <section class="rhead"><div class="wrap">
+    <div>
+      <span class="chip">GZA-01 | 2026</span>
+      <h1>غزة: الحرب الصامتة للميكروبات</h1>
+      <p class="sub">الأمراض المعدية ومقاومة المضادات الحيوية في قطاع غزة: الأسباب، والأدلة، وما الذي يمكن فعله</p>
+      <div class="meta">
+        <div><b>نوع الإصدار</b>تقرير بحثي تحليلي قائم على مراجعة المصادر</div>
+        <div><b>المجال</b>الصحة العامة</div>
+        <div><b>تاريخ الإصدار</b>6 ديسمبر 2026</div>
+        <div><b>النسخة</b>1.0 • 23 مرجعاً</div>
+      </div>
+      <div class="acts" style="margin-bottom:18px"><a class="btn" href="reports/gza-01.pdf" download="GZA-01 Otroja Gaza Microbes.pdf">تحميل التقرير PDF</a><a class="btn ghost" href="#notes">الملاحظات</a></div>
+      <div class="rate"><span class="stars" id="stars" aria-label="قيّم التقرير"></span><span id="avg">جارٍ تحميل التقييمات…</span><span class="msg" id="rmsg"></span></div>
+    </div>
+    <div class="coverImg" role="img" aria-label="غلاف التقرير GZA-01"><span>GZA-01</span></div>
+  </div></section>
+
+  <div class="wrap">
+    <nav class="secs" aria-label="أقسام التقرير"><a href="#sum">الملخص التنفيذي</a><a href="#full">النص الكامل</a><a href="#ver">سجل النسخ</a><a href="#notes">التقييم والملاحظات</a></nav>
+
+    <section class="blk" id="sum">
+      <h2>الملخص التنفيذي</h2>
+      <p>يراجع التقرير ما نشرته المراجعة العلمية لفرهادي وزملائه (Health Science Reports، 2026) عن الأمراض المعدية ومقاومة المضادات الحيوية في غزة، ويقاطعه مع 22 مصدراً آخر من دراسات محكّمة وتقارير أممية ومصادر عربية.</p>
+      <div class="two">
+        <div class="box"><h3>أبرز النتائج</h3><ol>
+          <li>عادت أمراض كانت قد اختفت محلياً: التهاب الكبد A، والتهابات تنفسية واسعة، وشلل الأطفال.</li>
+          <li>الماء هو الخيط الجامع: شبكة منهارة، وصرف غير معالج، وتحلية بلا تعقيم كافٍ.</li>
+          <li>البكتيريا المقاومة تولد من نقص التعقيم والعلاج الناقص وغياب المختبرات.</li>
+          <li>سوء التغذية يضاعف الوفيات الناتجة عن العدوى.</li>
+          <li>الجراثيم المقاومة تعبر الحدود مع المرضى والجرحى.</li></ol></div>
+        <div class="box"><h3>أهم التوصيات</h3><ol>
+          <li>معالجة الماء في نقطة الاستعمال، وكلورته بعد التحلية.</li>
+          <li>تطعيم استباقي، وتدخّل سريع في دائرة 100 متر حول كل حالة كوليرا.</li>
+          <li>رصد مجتمعي بالمتطوعين، وإبلاغ وتحقيق واستجابة خلال 24/48/72 ساعة.</li>
+          <li>توفير المضادات الأساسية والمتقدمة، وتنقية مياه أجهزة التعقيم.</li>
+          <li>وقف إطلاق النار ووصول إنساني آمن ودون عوائق.</li></ol></div>
+      </div>
+    </section>
+
+    <section class="blk" id="full"><div class="art" id="art"><p class="empty">جارٍ تحميل النص الكامل…</p></div></section>
+
+    <section class="blk" id="ver">
+      <h2>سجل النسخ</h2>
+      <ul class="vers" id="vers"></ul>
+    </section>
+
+    <section class="blk" id="notes">
+      <h2>التقييم والملاحظات</h2>
+      <p class="empty" style="margin-top:-6px">ملاحظتك تظهر لجميع الزوار مع الاسم الذي تكتبه. نراجع الملاحظات، ونصحّح التقرير عند الحاجة، ونخفي ما يخالف آداب النقاش.</p>
+      <div class="nf" id="mod" hidden><label for="mk" style="font-weight:600">مفتاح الإشراف</label><div class="row"><input id="mk" type="password" autocomplete="off" style="min-height:44px;border-radius:10px;border:1px solid var(--line);padding:0 12px;font:inherit;font-size:16px;background:var(--card);color:var(--ink)"><button class="btn" type="button" id="mkSave">حفظ</button><button class="btn ghost" type="button" id="mkOut" style="background:transparent;color:var(--ink);border-color:var(--line)">خروج</button></div></div>
+      <form class="nf" id="nf">
+        <label for="nn" style="font-weight:600">اسمك (اختياري)</label>
+        <input id="nn" maxlength="40" autocomplete="name" placeholder="قارئ" style="min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px;font:inherit;font-size:16px">
+        <label for="nt" style="font-weight:600">أضف ملاحظة أو تصحيحاً أو مصدراً</label>
+        <textarea id="nt" maxlength="1500" placeholder="اكتب ملاحظتك هنا…"></textarea>
+        <div class="row"><button class="btn" type="submit" id="nsend">إرسال الملاحظة</button><span id="nmsg"></span></div>
+      </form>
+      <ul class="notes" id="nlist"></ul>
+    </section>
+  </div>
+</article>
+
+<style>
+.foot{background:var(--ivory);color:var(--navy);border-top:1px solid #d6d0c2}
+.foot .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-block:24px;font-size:14px}
+.foot img{height:34px}
+</style>
+<footer class="foot"><div class="wrap">
+  <img src="img/logo.png" alt="أترجة">
+  <span>مركز أترجة للدراسات والبحوث — وحدة بحثية تابعة لمنصة أترجة • <span class="lat">otroja.net</span></span>
+</div></footer>
+
+<script>
+{
+const RID = "gza-01";
+const SLIDES = [
+  {img:"water",o:"40% 50%",ch:"الماء",t:"97% من المياه الجوفية غير صالحة للشرب، والإسهال يرتبط بتلوّث الشبكة."},
+  {img:"beaker",o:"50% 55%",ch:"قطرة واحدة",t:"معالجة الماء داخل البيت تخفض خطر الإسهال بنحو 35%، وفق مراجعة منهجية شاملة."},
+  {img:"lab",o:"30% 50%",ch:"البكتيريا المقاومة",t:"مقاومة الراكدة البومانية للكاربابينيم زادت بنحو 300%."},
+  {img:"hospital",o:"60% 50%",ch:"التعقيم",t:"أجهزة التعقيم تتعطّل بالماء المالح، فيصبح التعقيم ناقصاً."},
+  {img:"vaccine",o:"55% 40%",ch:"اللقاح",t:"شلل الأطفال عاد بعد 25 عاماً، والتطعيم الاستباقي خط الدفاع الأول."},
+  {img:"volunteers",o:"50% 40%",ch:"المتطوعون",t:"حملة تطوعية في غزة وصلت إلى أكثر من 45 ألف نازح بتعقيم الماء."},
+  {img:"olive",o:"30% 60%",ch:"إعادة البناء",t:"تجارب حروب أخرى تقول: الوقاية ممكنة حين يُتاح الوصول."}
+];
+const FIGS = [
+  {n:"213,085",l:"حالة إسهال حاد، منها 104,213 لدى أطفال دون الخامسة",s:"منظمة الصحة العالمية، عبر Farhadi 2026"},
+  {n:"97%",l:"من المياه الجوفية غير صالحة للشرب، والإنتاج نحو 10% مما قبل الحرب",s:"Farhadi 2026"},
+  {n:"+300%",l:"زيادة في مقاومة الراكدة البومانية للكاربابينيم",s:"Farhadi 2026"},
+  {n:"~66%",l:"من نحو 1,300 عيّنة في مستشفى الأهلي احتوت بكتيريا متعددة المقاومة",s:"Abu Dalal وزملاؤه، Lancet 2025"},
+  {n:"25 عاماً",l:"غاب فيها شلل الأطفال عن غزة قبل عودته",s:"Farhadi 2026؛ Grotto 2025"},
+  {n:"\u206623–37\u2069 مليون طن",l:"من الأنقاض، بينها 800 ألف طن من المواد الخطرة",s:"Farhadi 2026"}
+];
+const REPORTS = [
+  {id:"gza-01",code:"GZA-01",st:"pub",t:"غزة: الحرب الصامتة للميكروبات",d:"الأمراض المعدية ومقاومة المضادات الحيوية: الأسباب والأدلة والحلول.",img:"img/cover.webp"},
+  {code:"GZA-02",t:"الصحة على قوائم الانتظار",d:"انهيار الخدمات الطبية وتعذّر الإجلاء العلاجي."},
+  {code:"GZA-03",t:"المياه والتلوث والأنقاض",d:"المخاطر البيئية والصحية طويلة الأمد."},
+  {code:"GZA-04",t:"التعليم في غزة",d:"الفاقد التعليمي ومستقبل التعافي الأكاديمي."},
+  {code:"GZA-05",t:"الأمن الغذائي وسوء التغذية",d:"من توفّر الغذاء إلى القدرة على الوصول إليه."},
+  {code:"GZA-06",t:"الاقتصاد بعد الدمار",d:"سبل العيش والبطالة وإمكانات التعافي."},
+  {code:"GZA-07",t:"إعادة بناء غزة",d:"تقدير الاحتياجات والأولويات والتحديات."}
+];
+const VERS = [{v:"1.0",d:"6 ديسمبر 2026",n:"الإصدار الأول: 23 مرجعاً، منها 7 مصادر عربية."}];
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* reel */
+const reel = $("#reel"), cap = $("#cap"), barI = $("#barI");
+reel.insertAdjacentHTML("afterbegin", SLIDES.map((s,i) => `<figure style="--o:${s.o}"><img src="img/${s.img}.webp" alt="${esc(s.ch)}" ${i?'loading="lazy"':''}></figure>`).join(""));
+const figs = reel.querySelectorAll("figure");
+let si = -1;
+function nextSlide(){
+  si = (si + 1) % SLIDES.length;
+  figs.forEach((f,i) => f.classList.toggle("on", i === si));
+  cap.innerHTML = `<b>${esc(SLIDES[si].ch)}</b>${esc(SLIDES[si].t)}`;
+  barI.classList.remove("run"); void barI.offsetWidth; barI.classList.add("run");
+}
+nextSlide(); setInterval(nextSlide, 6500);
+
+/* highlights ticker */
+const ts = $("#tslides"), td = $("#tdots");
+ts.innerHTML = FIGS.map(f => `<div class="slideT"><b>${esc(f.n)}</b><span>${esc(f.l)}</span><i>المصدر: ${esc(f.s)}</i></div>`).join("");
+td.innerHTML = FIGS.map((f,i) => `<button type="button" aria-label="الرقم ${i+1}"></button>`).join("");
+const tEls = ts.children, dEls = td.children;
+let ti = 0, tTimer;
+function showT(i){ ti = i; [...tEls].forEach((e,k) => e.classList.toggle("on", k === i)); [...dEls].forEach((e,k) => e.classList.toggle("on", k === i)); }
+function autoT(){ clearInterval(tTimer); tTimer = setInterval(() => showT((ti + 1) % FIGS.length), 4200); }
+[...dEls].forEach((b,i) => b.addEventListener("click", () => { showT(i); autoT(); }));
+showT(0); autoT();
+
+/* figures band */
+$("#figGrid").innerHTML = FIGS.map(f => `<div class="f"><b>${esc(f.n)}</b><span>${esc(f.l)}</span><i>${esc(f.s)}</i></div>`).join("");
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold:.2});
+document.querySelectorAll(".f").forEach((el,i) => { el.style.transitionDelay = (i*90)+"ms"; io.observe(el); });
+
+/* shelf */
+function renderCards(avgTxt){
+  $("#cards").innerHTML = REPORTS.map(r => r.st === "pub"
+    ? `<a class="card pub" href="#${r.id}"><div class="img" style="background-image:url(${r.img});background-position:center 35%"></div><div class="bd"><span class="c">${r.code} | 2026</span><h3>${esc(r.t)}</h3><p>${esc(r.d)}</p><span class="st">منشور • ${esc(avgTxt || "اقرأ التقرير")}</span></div></a>`
+    : `<div class="card plan"><div class="img">${r.code}</div><div class="bd"><span class="c">${r.code}</span><h3>${esc(r.t)}</h3><p>${esc(r.d)}</p><span class="st">قيد الإعداد</span></div></div>`).join("");
+}
+renderCards();
+$("#vers").innerHTML = VERS.map(v => `<li><b>v${esc(v.v)}</b><span>${esc(v.d)}</span><span>${esc(v.n)}</span></li>`).join("");
+
+/* routing */
+let mdLoaded = false;
+function route(){
+  const h = location.hash.slice(1);
+  const reading = h === RID || ["sum","full","ver","notes","moderate"].includes(h);
+  $("#mod").hidden = !(h === "moderate" || adminKey());
+  document.body.classList.toggle("reading", reading);
+  if (reading && !mdLoaded) loadMd();
+  if (h === "moderate") { const el = document.getElementById("notes"); if (el) el.scrollIntoView(); return; }
+  if (h === RID) window.scrollTo(0,0);
+  else if (h) { const el = document.getElementById(h); if (el) el.scrollIntoView(); }
+}
+window.addEventListener("hashchange", route); route();
+
+function loadMd(){
+  mdLoaded = true;
+  fetch("reports/gza-01.html").then(r => { if (!r.ok) throw 0; return r.text(); }).then(t => { $("#art").innerHTML = t; })
+    .catch(() => { mdLoaded = false; $("#art").innerHTML = '<p class="empty">تعذّر تحميل النص الآن. يمكنك تحميل ملف الـPDF.</p>'; });
+}
+
+/* ratings + notes: served by the site's own Worker (/api/r/*) */
+const starsEl = $("#stars"), avgEl = $("#avg"), rmsg = $("#rmsg"), nlist = $("#nlist"), nmsg = $("#nmsg");
+starsEl.innerHTML = [1,2,3,4,5].map(n => `<button type="button" data-n="${n}" aria-label="${n} من 5">★</button>`).join("");
+const sBtns = [...starsEl.children];
+function vid(){ try { let v = localStorage.getItem("otroja.vid"); if (!v) { v = (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2)); localStorage.setItem("otroja.vid", v); } return v; } catch(e) { return ""; } }
+function adminKey(){ try { return localStorage.getItem("otroja.adminKey") || ""; } catch(e) { return ""; } }
+const V = vid();
+function paintStars(v){ sBtns.forEach(b => b.classList.toggle("on", +b.dataset.n <= v)); }
+function showSummary(r){
+  paintStars(r.mine || 0);
+  if (!r.n) { avgEl.textContent = "لا تقييمات بعد — كن أول من يقيّم"; renderCards(); return; }
+  avgEl.textContent = `${r.avg.toFixed(1)} من 5 • ${r.n} ${r.n === 1 ? "تقييم" : "تقييمات"}`;
+  renderCards(`★ ${r.avg.toFixed(1)}`);
+}
+async function api(path, body, extraHeaders){
+  const opt = body ? {method:"POST", headers:{"content-type":"application/json", ...(extraHeaders||{})}, body:JSON.stringify(body)} : {headers: extraHeaders || {}};
+  const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 10000); opt.signal = ctl.signal;
+  try { const r = await fetch(path, opt); const j = await r.json().catch(() => ({})); return {ok:r.ok, status:r.status, j}; } finally { clearTimeout(t); }
+}
+async function loadSummary(){
+  try { const r = await api(`/api/r/summary?rid=${RID}&v=${encodeURIComponent(V)}`); if (r.ok) showSummary(r.j); else avgEl.textContent = "التقييمات غير متاحة الآن"; }
+  catch(e) { avgEl.textContent = navigator.onLine ? "تعذّر الوصول إلى التقييمات الآن" : "أنت دون اتصال — التقييمات تظهر عند عودة الإنترنت"; }
+}
+async function loadNotes(){
+  const k = adminKey();
+  try {
+    const r = await api(`/api/r/notes?rid=${RID}`, null, k ? {"x-admin-key": k} : null);
+    if (!r.ok || !Array.isArray(r.j)) throw 0;
+    renderNotes(r.j, !!k && r.j.some(n => "hidden" in n));
+  } catch(e) { nlist.innerHTML = '<li class="empty" style="background:none;border:0;padding:0">تعذّر تحميل الملاحظات الآن.</li>'; }
+}
+function renderNotes(items, admin){
+  if (!items.length) { nlist.innerHTML = '<li class="empty" style="background:none;border:0;padding:0">لا ملاحظات بعد.</li>'; return; }
+  nlist.innerHTML = "";
+  items.forEach(it => {
+    const li = document.createElement("li"); if (it.hidden) li.className = "hid";
+    const who = document.createElement("div"); who.className = "who";
+    const nm = document.createElement("b"); nm.textContent = it.name || "قارئ";
+    const dt = document.createElement("span"); dt.textContent = new Date(it.at || 0).toLocaleDateString("ar", {year:"numeric",month:"long",day:"numeric"});
+    who.append(nm, dt);
+    const p = document.createElement("p"); p.textContent = it.t;
+    li.append(who, p);
+    if (admin) {
+      const b = document.createElement("button"); b.className = "del"; b.type = "button";
+      b.textContent = it.hidden ? "إظهار" : "إخفاء";
+      b.addEventListener("click", async () => {
+        const r = await api("/api/r/hide", {id: it.id, hidden: !it.hidden}, {"x-admin-key": adminKey()}).catch(() => null);
+        if (r && r.ok) loadNotes(); else nmsg.textContent = "تعذّر التنفيذ — تحقّق من مفتاح الإشراف.";
+      });
+      li.append(b);
+    }
+    nlist.append(li);
+  });
+}
+sBtns.forEach(b => b.addEventListener("click", async () => {
+  const n = +b.dataset.n; paintStars(n); rmsg.textContent = "";
+  try { const r = await api("/api/r/rate", {rid: RID, v: V, s: n}); if (r.ok) { showSummary(r.j); rmsg.textContent = "شكراً لتقييمك."; } else throw 0; }
+  catch(e) { rmsg.textContent = "تعذّر حفظ التقييم، حاول مجدداً."; loadSummary(); }
+}));
+try { $("#nn").value = localStorage.getItem("otroja.name") || ""; } catch(e) {}
+$("#nf").addEventListener("submit", async ev => {
+  ev.preventDefault();
+  const t = $("#nt").value.trim(), name = $("#nn").value.trim();
+  if (t.length < 3) { nmsg.textContent = "اكتب ملاحظتك أولاً."; return; }
+  $("#nsend").disabled = true; nmsg.textContent = "جارٍ الإرسال…";
+  try {
+    const r = await api("/api/r/note", {rid: RID, v: V, name, t});
+    if (r.ok) { $("#nt").value = ""; nmsg.textContent = "شكراً، نُشرت ملاحظتك."; try { localStorage.setItem("otroja.name", name); } catch(e) {} loadNotes(); }
+    else nmsg.textContent = r.status === 429 ? "بلغت الحد اليومي للملاحظات (5)، شكراً لاهتمامك." : "تعذّر الإرسال، حاول مجدداً.";
+  } catch(e) { nmsg.textContent = navigator.onLine ? "تعذّر الإرسال، حاول مجدداً." : "أنت دون اتصال — أرسل ملاحظتك عند عودة الإنترنت."; }
+  $("#nsend").disabled = false;
+});
+$("#mkSave").addEventListener("click", () => { try { localStorage.setItem("otroja.adminKey", $("#mk").value.trim()); } catch(e) {} $("#mk").value = ""; nmsg.textContent = "حُفظ مفتاح الإشراف على هذا الجهاز."; loadNotes(); });
+$("#mkOut").addEventListener("click", () => { try { localStorage.removeItem("otroja.adminKey"); } catch(e) {} $("#mod").hidden = true; loadNotes(); });
+loadSummary(); loadNotes();
+
+/* install as an app */
+if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+const inst = $("#inst"); let deferred = null;
+const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferred = e; inst.hidden = false; });
+inst.addEventListener("click", async () => {
+  if (deferred) { deferred.prompt(); await deferred.userChoice.catch(() => {}); deferred = null; inst.hidden = true; return; }
+  showIos();
+});
+function showIos(){
+  if ($(".ios")) return;
+  const d = document.createElement("div"); d.className = "ios";
+  const s1 = document.createElement("span"); s1.textContent = "لتثبيت التطبيق على آيفون: اضغط زر المشاركة في Safari، ثم «إضافة إلى الشاشة الرئيسية».";
+  const b = document.createElement("button"); b.type = "button"; b.textContent = "حسناً";
+  b.addEventListener("click", () => { d.remove(); try { localStorage.setItem("otroja.iosHint", "1"); } catch(e) {} });
+  d.append(s1, b); document.body.append(d);
+}
+if (!standalone && /iPhone|iPad|iPod/.test(navigator.userAgent)) { inst.hidden = false; try { if (!localStorage.getItem("otroja.iosHint")) setTimeout(showIos, 4000); } catch(e) {} }
+}
+</script>
+</body>
+</html>
